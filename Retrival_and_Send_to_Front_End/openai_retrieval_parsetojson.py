@@ -15,7 +15,7 @@ This Script:
 [rank, id, family, cosine score, %, sequence, structure]
 
 5)CLI mode so you can test methods this will not be called by front end. The function def query_text will be called by
-front end API to query e.g FLASK recieves the Jason output and uses JS to render it in Table
+front end API to query e.g FLASK recieves the Jason output and uses JS to render it in Table front end
 '''
 
 # 1. Setup clients and API keys locally
@@ -107,7 +107,7 @@ def query_text(seq, struct, true_family=None, top_k=20):
         "results": formatted
     }
 
-# 5. CLI Testing Flow 
+# 5. CLI Testing Flow (Not for front end)
 '''
 ( not for front end just for cli testing do not call this function in front end)
 '''
