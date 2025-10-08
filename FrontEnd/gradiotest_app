@@ -1,0 +1,80 @@
+import gradio as gr
+import requests
+import pandas as pd
+import numpy as np
+
+API_URL = "http://127.0.0.1:5001/retrieve"
+
+def run_query(seq, struct):
+    if not seq.strip() or not struct.strip():
+        return "⚠️ Please enter both sequence and structure.", ""
+
+    try:
+        response = requests.post(API_URL, json={"sequence": seq, "structure": struct})
+        data = response.json()
+
+        if "error" in data:
+            return f"❌ API Error: {data['error']}", ""
+
+        results = data.get("results", [])
+        if not results:
+            return "No similar RNAs found.", ""
+
+        # --- Extract true family safely ---
+        true_family = (data.get("true_family") or "").strip().lower()
+
+        # If Flask didn't include it, assume from first result
+        if not true_family and len(results) > 0:
+            true_family = (results[0].get("family") or "").strip().lower()
+
+        # --- Compute cosine stats ---
+        cosine_vals = [r.get("similarity", 0) for r in results]
+        avg_cosine = np.mean(cosine_vals)
+        std_cosine = np.std(cosine_vals)
+
+        # --- Compute family matches (normalized comparison) ---
+        family_matches = sum(
+            1 for r in results
+            if (r.get("family") or "").strip().lower() == true_family
+        )
+        family_match_summary = f"{family_matches}/20 ({(family_matches/20)*100:.1f}%)"
+
+        # --- Build detailed formatted markdown ---
+        details = [f"**Search Results**  \n"
+                   f"**Family match:** {family_match_summary}  \n"
+                   f"**Average cosine similarity:** {avg_cosine:.4f}  \n"
+                   f"**Variance:** {std_cosine:.6f}  \n\n---\n"]
+
+        for i, r in enumerate(results, 1):
+            details.append(
+                f"**Rank {i}**  \n"
+                f"**Sequence:** {r.get('sequence','')}  \n"
+                f"**Structure:** {r.get('structure','')}  \n"
+                f"**Family:** {r.get('family','')}  \n"
+                f"**Cosine Similarity:** {r.get('similarity',0):.4f}\n\n"
+            )
+
+        markdown_output = "".join(details)
+        return "", markdown_output
+
+    except Exception as e:
+        return f"Request failed: {e}", ""
+
+
+
+# --- Build Gradio UI ---
+with gr.Blocks(theme="gradio/soft") as demo:
+    gr.Markdown("## 🔬 RNA Function Classifier (OpenAI Embedding Retrieval)")
+    gr.Markdown("Enter RNA sequence and structure to evaluate similarity and family consistency.")
+
+    with gr.Row():
+        seq_input = gr.Textbox(label="RNA Sequence", lines=3, placeholder="AUGCUUGCAU...")
+        struct_input = gr.Textbox(label="RNA Structure", lines=3, placeholder="(((..((...))..)))")
+
+    search_btn = gr.Button("🔍 Search")
+    status_text = gr.Markdown()
+    detailed_results = gr.Markdown()
+
+    search_btn.click(fn=run_query, inputs=[seq_input, struct_input], outputs=[status_text, detailed_results])
+
+demo.launch()

@@ -1,0 +1,60 @@
+# ======================================================
+# Flask Backend for RNA Retrieval (Sequence + Structure)
+# Compatible with openai_retrieval_parsetojson.py output
+# ======================================================
+
+import sys
+import os
+from flask import Flask, request, jsonify
+
+# === Path to your retrieval file ===
+retrieval_path = "/Users/user/Documents/RMIT/RNA Classifier/AdiCode/Retrival and Send to Front End/"
+sys.path.append(os.path.normpath(retrieval_path))
+
+# === Import your real query_text ===
+from openai_retrieval_parsetojson import query_text
+
+app = Flask(__name__)
+
+@app.route("/retrieve", methods=["POST"])
+def retrieve():
+    """Receive RNA sequence and structure, call query_text, and return formatted list."""
+    data = request.get_json()
+    seq = data.get("sequence", "").strip()
+    struct = data.get("structure", "").strip()
+
+    if not seq or not struct:
+        return jsonify({"error": "Both sequence and structure are required."}), 400
+
+    try:
+        # Get the full dict result from your retrieval function
+        raw_result = query_text(seq, struct)
+
+        # Extract only the list of top results
+        results_list = raw_result.get("results", [])
+
+        # Normalize field names for the front end
+        formatted = []
+        for r in results_list:
+            formatted.append({
+                "sequence": r.get("sequence", ""),
+                "structure": r.get("structure", ""),
+                "family": r.get("family", ""),
+                "similarity": round(r.get("cosine_score", 0), 4)
+            })
+
+        # Return simplified structure for the Gradio front end
+        return jsonify({
+            "query_sequence": seq,
+            "query_structure": struct,
+            "true_family": raw_result.get("true_family", ""),
+            "family_match_summary": raw_result.get("family_match_summary", ""),
+            "results": formatted
+        })
+
+    except Exception as e:
+        return jsonify({"error": f"Retrieval failed: {str(e)}"}), 500
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=5001, debug=True)
