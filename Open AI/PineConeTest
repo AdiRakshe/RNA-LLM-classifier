@@ -1,0 +1,64 @@
+'''
+This script is a test for Pinecone + OpenAI integration. 
+Connect to Open AI and Pine Cone API,
+
+>Create PineCone Index(same dimention as open Ai embeddings)
+Sets Metric to Cosing Similarity. 
+>Create a sample embedding to query OpenAI embedding
+>Upsert into Pinecone
+
+
+
+'''
+import os
+from openai import OpenAI
+from pinecone import Pinecone, ServerlessSpec
+
+# Initialize clients Open Ai and Pinecone Client 
+client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+pc = Pinecone(api_key=os.environ["PINECONE_API_KEY"])
+
+index_name = "rna-openai-embed"
+
+# Create an index if it doesn't exist
+if index_name not in [idx["name"] for idx in pc.list_indexes()]:
+    pc.create_index(
+        name=index_name,
+        dimension=1536,   # text-embedding-3-small
+        metric="cosine",
+        spec=ServerlessSpec(
+            cloud="aws",
+            region="us-east-1"
+        )
+    )
+
+index = pc.Index(index_name)
+
+# Example RNA record
+rna_id = "RF00001_example"
+text_input = "Sequence: AUGCUUAG | Structure: ((..))"
+
+# Create embedding
+embedding = client.embeddings.create(
+    model="text-embedding-3-small",
+    input=text_input
+).data[0].embedding
+
+# Upsert into Pinecone
+index.upsert([
+    (rna_id, embedding, {"sequence": "AUGCUUAG", "structure": "((..))", "family": "5S ribosomal RNA"})
+])
+
+print("Upsert complete")
+
+# Query back
+query_emb = client.embeddings.create(
+    model="text-embedding-3-small",
+    input="Sequence: AUGCUUAG | Structure: ((..))"
+).data[0].embedding
+
+results = index.query(vector=query_emb, top_k=5, include_metadata=True)
+
+print("Query Results:")
+for match in results["matches"]:
+    print(match["id"], round(match["score"], 4), match["metadata"]["family"])

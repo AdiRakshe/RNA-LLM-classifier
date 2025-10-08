@@ -1,0 +1,8 @@
+{
+    "rna_name": "bpRNA_RFAM_1",
+    "family_accession": "RF00001",
+    "family_name": "5S ribosomal RNA",
+    "sequence": 
+    "CCCGGUGACUAUAGAGAGAGGGCCACACCCGUUCCCAUCCCGAACACGGAAGUUAAGCCUCUCAUCGCUGAUGGUACUAUGUGGUUCGCUGCAUGGGAGAGUAGGACGUUGCCGGGU",
+    "structure": ".((((((((....((.(((((...((..((((((.......))..))))..))....)))))..))(((.((..(.((....((....)).....)).).)).))).)))))))).."
+}
