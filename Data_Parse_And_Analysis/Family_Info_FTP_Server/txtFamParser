@@ -1,0 +1,13 @@
+import pandas as pd
+
+# Read TSV file
+df = pd.read_csv("family.txt", sep="\t", header=None)
+
+# Quick peek
+print(df.head())
+
+# Example: extract accession, family name, and sequence count
+families = df[[0, 3, 20]]  # adjust index if column order differs
+families.columns = ["Accession", "Family_Name", "Sequence_Count"]
+
+print(families.head())
