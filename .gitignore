@@ -2,6 +2,6 @@ __pycache__/
 .DS_Store
 <<<<<<< HEAD
 =======
+>>>>>>> f293286 (Updated .gitignore to exclude large St and Fasta Files)
 bpRNA_RFAM_fasta/
 bpRNA_RFAM_st/
->>>>>>> f293286 (Updated .gitignore to exclude large St and Fasta Files)
