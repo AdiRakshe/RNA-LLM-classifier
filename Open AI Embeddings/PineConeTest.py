@@ -1,4 +1,5 @@
 '''
+Description: 
 This script is a test for Pinecone + OpenAI integration. 
 Connect to Open AI and Pine Cone API,
 
@@ -6,9 +7,18 @@ Connect to Open AI and Pine Cone API,
 Sets Metric to Cosing Similarity. 
 >Create a sample embedding to query OpenAI embedding
 >Upsert into Pinecone
+>Sample query the Vecrtorized Database. 
+Resut: 
 
 
 
+References:
+>Pinecone Python Client (Official GitHub)
+https://github.com/pinecone-io/pinecone-python-client
+>Pinecone Documentation — Metadata & Filters
+https://docs.pinecone.io/docs/metadata
+>OpenAI API Documentation — Embeddings Endpoint
+https://platform.openai.com/docs/guides/embeddings
 '''
 import os
 from openai import OpenAI

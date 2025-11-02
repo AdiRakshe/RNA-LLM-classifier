@@ -9,6 +9,27 @@ text-embedding-3-small is
 OpenAI’s Text Embedding 3 family released in 2024
 Model projects data into a lantent space with 1536 Features(1536 Dimentional Vector)
 Runnig this code will show how the vector is stored and its length 1536.
+
+Description: 
+This script.... 
+
+References:
+>Pinecone Python Client (Official GitHub)
+https://github.com/pinecone-io/pinecone-python-client
+>Pinecone Documentation — Metadata & Filters
+https://docs.pinecone.io/docs/metadata
+>OpenAI API Documentation — Embeddings Endpoint
+https://platform.openai.com/docs/guides/embeddings
+ChatGpt-5 Troubleshooting and modifying code 
+
+Description: 
+
+Resources:
+
+Resut: 
+
+Libraries Documentation: 
+
 '''
 
 from openai import OpenAI
@@ -23,7 +44,7 @@ struct = "........(((.((...((...((((..(((((..(((.....)))..))))).))))...))...)).)
 
 query = f"Sequence: {seq} | Structure: {struct}"
 
-#text-embedding-3-small model is used which returns a 1536-dimensional vector.
+#text-embedding-3-small model is used which returns a 1536-dimensional vector..
 resp = client.embeddings.create(
     model="text-embedding-3-small",
     input=query
