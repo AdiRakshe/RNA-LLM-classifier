@@ -18,7 +18,7 @@ https://github.com/pinecone-io/pinecone-python-client
 https://docs.pinecone.io/docs/metadata
 >OpenAI API Documentation — Embeddings Endpoint
 https://platform.openai.com/docs/guides/embeddings
-ChatGpt-5 Troubleshooting and modifying code 
+ChatGpt-5 Troubleshooting and formatting cli output. 
 
 
 '''

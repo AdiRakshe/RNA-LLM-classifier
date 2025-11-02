@@ -9,7 +9,14 @@ Sets Metric to Cosing Similarity.
 >Upsert into Pinecone
 >Sample query the Vecrtorized Database. 
 Resut: 
-
+Tests weather the Upser is working properly before running on enture database. 
+Upsert complete
+Query Results:
+RF00001_example 1.0005 5S ribosomal RNA
+bpRNA_RFAM_28917 0.9109 Cyano-1 RNA
+bpRNA_RFAM_28866 0.8928 Cyano-1 RNA
+bpRNA_RFAM_28937 0.8921 Cyano-1 RNA
+bpRNA_RFAM_28918 0.8911 Cyano-1 RNA
 
 
 References:

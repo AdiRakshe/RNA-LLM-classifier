@@ -8,10 +8,12 @@ OpenAI embedding model text-embedding-3-small
 text-embedding-3-small is
 OpenAI’s Text Embedding 3 family released in 2024
 Model projects data into a lantent space with 1536 Features(1536 Dimentional Vector)
-Runnig this code will show how the vector is stored and its length 1536.
+Runnig this code will show how the vetor looks. 
 
-Description: 
-This script.... 
+Each of the Concatanated sequences are stored like this associated with their ID.
+Once a sequecene is retrieved with the cosine similarity, its checked if the family metada
+matches with the query. Note(The search does not include any meta data match its purely based
+on vector cosine similarity within the vectorised database.)
 
 References:
 >Pinecone Python Client (Official GitHub)
@@ -20,15 +22,7 @@ https://github.com/pinecone-io/pinecone-python-client
 https://docs.pinecone.io/docs/metadata
 >OpenAI API Documentation — Embeddings Endpoint
 https://platform.openai.com/docs/guides/embeddings
-ChatGpt-5 Troubleshooting and modifying code 
-
-Description: 
-
-Resources:
-
-Resut: 
-
-Libraries Documentation: 
+ChatGpt-5 Troubleshooting and formatting CLi output
 
 '''
 
