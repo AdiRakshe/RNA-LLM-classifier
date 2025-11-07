@@ -142,6 +142,7 @@ pip install flask flask-cors openai pinecone-client numpy gradio requests pandas
 3. **Set environment variables**
 
 Set the following environment variables:
+Get your keys by logging to OpenAI and pinecone in their website
 
 ```bash
 export PINECONE_API_KEY="our-pinecone-api-key"
@@ -151,8 +152,11 @@ export OPENAI_API_KEY="our-openai-api-key"
 Alternatively, you can create and manage a `.env` file.
 
 4. **Prepare Pinecone indexes**
-Create pineocne embeddings using the code given in each folder, to convert the structure info into embeddings 
-and insert to pinecone. Code available under open ai and onehot embedding folders
+Create pinecone embeddings using the code given in each folder, to convert the structure info into embeddings 
+and insert to pinecone. Code available under openai and onehot embedding folders
+Embeddings/OneHot/hotencode_upsert_pinecone.py
+Embeddings/OpenAI/create_openai_embeddings_upsert_pinecone.py.py
+
 
 The following two indexes are required:
 
@@ -162,7 +166,7 @@ The following two indexes are required:
 ## Usage
 
 ### 1. Start Flask API Server
-
+cd Frontend/app
 ```bash
 python Flask_app
 ```
@@ -173,6 +177,7 @@ The API server will start at `http://127.0.0.1:5001` by default.
 
 Run in a separate terminal:
 
+Frontend/app
 ```bash
 python Gradio
 ```
