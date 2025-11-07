@@ -151,6 +151,8 @@ export OPENAI_API_KEY="our-openai-api-key"
 Alternatively, you can create and manage a `.env` file.
 
 4. **Prepare Pinecone indexes**
+Create pineocne embeddings using the code given in each folder, to convert the structure info into embeddings 
+and insert to pinecone. Code available under open ai and onehot embedding folders
 
 The following two indexes are required:
 
