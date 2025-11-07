@@ -104,7 +104,7 @@ Example of search execution using the Gradio interface. Shows RNA sequence and s
     "structure": "........(((.((...((...((((..(((((..(((.....)))..))))).))))...))...)).)))........"
 }
 ```
-
+The family information for seqs of bpRNA is retrieved from Rfam for which code is included in data preparation folder
 ### Supported RNA Families
 
 This dataset contains **9 types of Rfam families** (e.g., Flavo-1 RNA, etc.).
