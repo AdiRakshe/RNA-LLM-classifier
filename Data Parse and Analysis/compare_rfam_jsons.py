@@ -4,9 +4,11 @@ This script ensures both the Train and Test JSONs datasets have unique sequences
 Train and Test Datasets are compared and how many unique sequences for each family are present in each
 data set.
 
-Pine Cone Embeddings are created from the Train set 9 Families x 100 Sequences each. 
+Pine Cone Embeddings are created from the Train set 9 Families x 100 Sequences each.
 Test and Train Datasets both are used to conduct tests for Retrival (With True Family known in backend);
 While Vectorized databases is queried only with Vector Embeddings. 
+
+This is scalabe to larger datasets; when using larger test sets and train sets with more families.  
 
 #--------------------------------#
 RESULTS COMPARISION:
